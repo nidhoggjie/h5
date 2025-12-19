@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>2025年黄金市场｜新媒体H5分析</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box;}
+body{
+    margin:0;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    background:#111;
+    color:#f5f5f5;
+    overflow:hidden;
+}
+.page{
+    width:100vw;
+    height:100vh;
+    padding:40px 24px;
+    display:none;
+}
+.page.active{display:block;}
+h1,h2{color:#ffd700;}
+.card{
+    background:rgba(255,255,255,0.06);
+    border-radius:16px;
+    padding:24px;
+    margin-bottom:24px;
+}
+.nav{
+    position:fixed;
+    bottom:20px;
+    left:0;
+    right:0;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+button{
+    background:#ffd700;
+    border:none;
+    padding:10px 20px;
+    border-radius:20px;
+    font-size:16px;
+    cursor:pointer;
+}
+footer{
+    font-size:14px;
+    opacity:0.6;
+    margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h1>2025年黄金涨跌幅度分析</h1>
+<p>新媒体课程 · H5 可视化作业</p>
+<div class="card">
+<p><strong>主题说明：</strong><br>
+2025年以来，黄金价格在全球宏观不确定性背景下持续走高，成为财经媒体与投资者关注的核心资产之一。</p>
+</div>
+<footer>向上滑动 / 点击按钮进入下一页</footer>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<h2>📈 年内黄金价格走势</h2>
+<div class="card">
+<canvas id="goldChart"></canvas>
+<p style="font-size:14px;opacity:.8;">* 图表为教学示意，反映年内总体上涨趋势</p>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<h2>📊 年内关键数据</h2>
+<div class="card">
+<ul>
+<li>年内累计涨幅：<strong>约 +65%</strong></li>
+<li>最高触及：约 4400 美元 / 盎司</li>
+<li>主要驱动：央行购金、降息预期、避险需求</li>
+</ul>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<h2>📰 财经频道原文观点（节选）</h2>
+<div class="card">
+<p><strong>Reuters（路透社）原文节选：</strong></p>
+<p style="font-style:italic;">
+“Gold prices held near record highs as investors assessed inflation data and ongoing geopolitical risks.”
+</p>
+<p>解读：路透指出，通胀数据与地缘政治风险是支撑金价高位运行的重要因素。</p>
+</div>
+
+<div class="card">
+<p><strong>Goldman Sachs（高盛）观点节选：</strong></p>
+<p style="font-style:italic;">
+“Gold remains a compelling hedge against macroeconomic uncertainty and potential rate cuts.”
+</p>
+<p>解读：高盛认为，在潜在降息与宏观不确定性环境中，黄金仍具对冲价值。</p>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+<h2>💡 未来 1–2 个月投资建议（课程分析）</h2>
+<div class="card">
+<p><strong>短期（未来 1 个月）：</strong><br>
+在金价快速上涨后，短期可能进入高位震荡阶段。新媒体财经频道普遍提示投资者注意回调风险，避免追高。</p>
+
+<p><strong>中期（未来 2 个月）：</strong><br>
+若全球利率下行预期与避险情绪持续，黄金或维持强势区间运行，适合作为防御型资产进行观察性配置。</p>
+
+<p><strong>内容总结：</strong><br>
+从新媒体传播角度看，黄金被塑造成“安全”“对冲风险”的符号资产，其叙事逻辑与宏观不确定性高度绑定。</p>
+</div>
+
+<footer>⚠ 本内容仅用于新媒体课程学习，不构成投资建议</footer>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+<button onclick="prev()">上一页</button>
+<button onclick="next()">下一页</button>
+</div>
+
+<script>
+const pages = document.querySelectorAll('.page');
+let index = 0;
+function show(i){
+    pages.forEach(p=>p.classList.remove('active'));
+    pages[i].classList.add('active');
+}
+function next(){
+    if(index < pages.length-1){ index++; show(index); }
+}
+function prev(){
+    if(index > 0){ index--; show(index); }
+}
+
+const ctx = document.getElementById('goldChart');
+new Chart(ctx, {
+    type:'line',
+    data:{
+        labels:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+        datasets:[{
+            label:'黄金价格（美元/盎司）',
+            data:[2600,2800,3000,3300,3500,3700,3900,4100,4200,4350,4380,4320],
+            fill:true,
+            tension:.4
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
